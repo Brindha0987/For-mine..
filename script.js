@@ -3,6 +3,18 @@
    Brindha ❤️ Deeban
 ═══════════════════════════════════════════ */
 
+/* ── 0. MOBILE SCROLL FIX + BLACK CONTINUE TEXT (injected styles) ── */
+(function(){
+  const st=document.createElement('style');
+  st.textContent=`
+    .screen{overscroll-behavior:contain;touch-action:pan-y}
+    .screen-content{margin:auto}
+    @media(max-width:480px){.letter-scroll{max-height:none!important}}
+    #letter-next-btn{color:#000!important;font-weight:600}
+  `;
+  document.head.appendChild(st);
+})();
+
 /* ── 1. ROSE PETALS ── */
 (function(){
   const c = document.getElementById('petals');
@@ -120,8 +132,21 @@ const LETTER_PARAGRAPHS = [
 
 function typeLetter(){
   const body   = document.getElementById('letter-body');
-  const card   = document.getElementById('letter-card');
+  const screen = document.getElementById('screen-2');
   let globalDelay = 0;
+
+  // Auto-follow the text, but stop as soon as the user touches/scrolls,
+  // and resume only if they scroll back down to the bottom.
+  let follow = true;
+  const pause = ()=>{ follow = false; };
+  screen.addEventListener('touchstart', pause, {passive:true});
+  screen.addEventListener('wheel', pause, {passive:true});
+  screen.addEventListener('scroll', ()=>{
+    if(screen.scrollHeight - screen.scrollTop - screen.clientHeight < 40) follow = true;
+  }, {passive:true});
+  const scrollToBottom = ()=>{
+    screen.scrollTo({ top: screen.scrollHeight, behavior:'smooth' });
+  };
   const WORD_DELAY  = 220;  // ms per word — slow & readable
   const PARA_PAUSE  = 550;  // extra pause between paragraphs
 
@@ -152,11 +177,9 @@ function typeLetter(){
           span.textContent = word + (wi < words.length - 1 ? ' ' : '');
           el.appendChild(span);
 
-          // Scroll the SCREEN so the new word stays visible
-          const cardBottom = card.getBoundingClientRect().bottom;
-          const viewBottom = window.innerHeight;
-          if(cardBottom > viewBottom - 60){
-            card.scrollIntoView({ behavior:'smooth', block:'end' });
+          // Keep the newest word visible (only while the user isn't scrolling)
+          if(follow && span.getBoundingClientRect().bottom > screen.clientHeight - 60){
+            scrollToBottom();
           }
         }, wi * WORD_DELAY);
       });
@@ -166,7 +189,7 @@ function typeLetter(){
           const btn = document.getElementById('letter-next-btn');
           if(btn){ btn.style.display='inline-flex'; }
           // Final scroll to show button
-          setTimeout(()=>card.scrollIntoView({behavior:'smooth',block:'end'}), 200);
+          setTimeout(()=>{ if(follow) scrollToBottom(); }, 200);
         }, words.length * WORD_DELAY + 600);
       }
 
