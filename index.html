@@ -1,0 +1,232 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Happy Birthday, Deeban ❤️</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;1,300;1,400;1,500;1,600&family=EB+Garamond:ital,wght@0,400;0,500;1,400;1,500&family=Playfair+Display:ital,wght@0,400;0,700;1,400;1,700&family=Noto+Serif+Tamil:wght@400;500;600&family=Great+Vibes&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+  <div class="petals-container" id="petals"></div>
+
+  <!-- ══════════════════════════════
+       SCREEN 1 — Date Entry
+  ══════════════════════════════ -->
+  <section class="screen active" id="screen-1">
+    <div class="bg-texture"></div>
+    <div class="screen-content s1-content">
+      <div class="s1-heart-row">❤</div>
+      <h1 class="s1-headline">I have been waiting<br/>for this moment…</h1>
+      <p class="s1-sub">Someone very special is waiting for you.<br/>But first — tell me my birthday.</p>
+
+      <div class="date-picker-wrap" id="date-picker-wrap">
+        <div class="date-selects">
+          <div class="select-group">
+            <label class="select-label">Month</label>
+            <div class="custom-select-wrap">
+              <select id="month-select" class="custom-select">
+                <option value="">── Month ──</option>
+                <option value="1">January</option><option value="2">February</option>
+                <option value="3">March</option><option value="4">April</option>
+                <option value="5">May</option><option value="6">June</option>
+                <option value="7">July</option><option value="8">August</option>
+                <option value="9">September</option><option value="10">October</option>
+                <option value="11">November</option><option value="12">December</option>
+              </select>
+            </div>
+          </div>
+          <div class="select-divider">◆</div>
+          <div class="select-group">
+            <label class="select-label">Day</label>
+            <div class="custom-select-wrap">
+              <select id="day-select" class="custom-select">
+                <option value="">── Day ──</option>
+              </select>
+            </div>
+          </div>
+        </div>
+        <p class="error-msg" id="error-msg">Hmm… try again, love ❤</p>
+        <button class="btn-open" id="open-btn" onclick="validateDate()">
+          <span class="btn-open-text">Open ❤</span>
+          <div class="btn-shimmer"></div>
+        </button>
+      </div>
+    </div>
+  </section>
+
+  <!-- ══════════════════════════════
+       SCREEN 2 — Envelope & Letter
+  ══════════════════════════════ -->
+  <section class="screen" id="screen-2">
+    <div class="bg-texture bg-texture--warm"></div>
+    <div class="screen-content s2-content">
+
+      <div class="s2-top-label">A Letter Just For You</div>
+
+      <!-- ENVELOPE -->
+      <div class="envelope-scene" id="envelope-scene">
+        <div class="envelope-wrap" id="envelope" onclick="openEnvelope()">
+
+          <!-- shadow base -->
+          <div class="env-shadow"></div>
+
+          <!-- envelope body -->
+          <div class="env-body">
+            <!-- decorative corner lines -->
+            <div class="env-corner env-corner--tl"></div>
+            <div class="env-corner env-corner--tr"></div>
+            <div class="env-corner env-corner--bl"></div>
+            <div class="env-corner env-corner--br"></div>
+
+            <!-- diagonal fold lines on body -->
+            <div class="env-fold-left"></div>
+            <div class="env-fold-right"></div>
+
+            <!-- address lines (decorative) -->
+            <div class="env-lines">
+              <div class="env-line env-line--long"></div>
+              <div class="env-line env-line--mid"></div>
+              <div class="env-line env-line--short"></div>
+            </div>
+
+            <!-- stamp area -->
+            <div class="env-stamp">
+              <div class="env-stamp-inner">❤</div>
+            </div>
+
+            <!-- letter peeking out -->
+            <div class="env-letter-peek" id="env-letter-peek"></div>
+          </div>
+
+          <!-- flap -->
+          <div class="env-flap-wrap" id="env-flap-wrap">
+            <div class="env-flap-inner">
+              <div class="env-flap-fold"></div>
+            </div>
+          </div>
+
+          <!-- wax seal -->
+          <div class="env-seal" id="env-seal">
+            <div class="env-seal-ring"></div>
+            <div class="env-seal-heart">❤</div>
+          </div>
+
+        </div>
+        <p class="env-hint" id="env-hint">✦ tap to open ✦</p>
+      </div>
+
+      <!-- LETTER CARD -->
+      <div class="letter-card" id="letter-card">
+        <div class="letter-ornament-top">
+          <span class="lor-line"></span><span class="lor-heart">❤</span><span class="lor-line"></span>
+        </div>
+        <div class="letter-scroll" id="letter-scroll">
+          <div class="letter-body" id="letter-body"></div>
+        </div>
+        <div class="letter-ornament-bottom">
+          <span class="lor-line"></span><span class="lor-diamond">◆</span><span class="lor-line"></span>
+        </div>
+        <button class="btn-next" id="letter-next-btn" onclick="goToScreen(3)" style="display:none">
+          <span>Continue →</span><div class="btn-shimmer"></div>
+        </button>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- ══════════════════════════════
+       SCREEN 3 — Tamil Secret
+  ══════════════════════════════ -->
+  <section class="screen" id="screen-3">
+    <div class="bg-texture"></div>
+    <div class="screen-content s3-content">
+      <div class="ornament-line"><span class="orn-side"></span><span class="orn-diamond">◆</span><span class="orn-side"></span></div>
+      <h2 class="s3-title">One Little Secret<br/>For You</h2>
+      <p class="s3-hint" id="s3-hint">Touch the heart to reveal…</p>
+
+      <button class="secret-heart-btn" id="secret-heart" onclick="revealTamil()">
+        <div class="shb-ring"></div>
+        <div class="shb-heart">❤</div>
+      </button>
+
+      <div class="tamil-card" id="tamil-card">
+        <div class="petal-burst" id="petal-burst"></div>
+        <p class="tamil-text">இனிய பிறந்தநாள் நல்வாழ்த்துகள் என்னவனே! ❤️</p>
+        <div class="tamil-divider">── ✦ ──</div>
+        <p class="tamil-sign">என்றும் உன்னவள்,<br/><span class="tamil-name">பிருந்தா ❤️</span></p>
+      </div>
+
+      <button class="btn-next hidden" id="s3-next" onclick="goToScreen(4)">
+        <span>Continue →</span><div class="btn-shimmer"></div>
+      </button>
+    </div>
+  </section>
+
+  <!-- ══════════════════════════════
+       SCREEN 4 — Voice Message
+  ══════════════════════════════ -->
+  <section class="screen" id="screen-4">
+    <div class="bg-texture bg-texture--warm"></div>
+    <div class="screen-content s4-content">
+      <div class="ornament-line"><span class="orn-side"></span><span class="orn-diamond">◆</span><span class="orn-side"></span></div>
+      <h2 class="s4-title">A Little Message<br/>For You</h2>
+      <p class="s4-sub">Close your eyes… press play ❤</p>
+
+      <audio id="voice-audio" src="assets/audio/brindha-voice-note.ogg" preload="auto"></audio>
+
+      <div class="audio-player">
+        <div class="player-outer-ring">
+          <div class="player-ring" id="player-ring">
+            <div class="player-waves" id="player-waves">
+              <span></span><span></span><span></span><span></span><span></span><span></span><span></span>
+            </div>
+            <button class="play-btn" id="play-btn" onclick="toggleAudio()">
+              <span class="play-icon" id="play-icon">▶</span>
+            </button>
+          </div>
+        </div>
+        <p class="play-label">Play Me ❤</p>
+        <div class="progress-wrap">
+          <div class="progress-bar-track">
+            <div class="progress-bar-fill" id="progress-fill"></div>
+          </div>
+          <div class="time-display">
+            <span id="time-current">0:00</span>
+            <span class="time-sep">◆</span>
+            <span id="time-total">0:00</span>
+          </div>
+        </div>
+        <button class="btn-replay hidden" id="replay-btn" onclick="replayAudio()">↺ &nbsp;Listen Again</button>
+      </div>
+
+      <button class="btn-next" onclick="goToScreen(5)">
+        <span>Continue →</span><div class="btn-shimmer"></div>
+      </button>
+    </div>
+  </section>
+
+  <!-- ══════════════════════════════
+       SCREEN 5 — Grand Finale
+  ══════════════════════════════ -->
+  <section class="screen" id="screen-5">
+    <div class="bg-texture bg-texture--finale"></div>
+    <div class="finale-glow"></div>
+    <div class="screen-content s5-content">
+      <p class="s5-top">Happy Birthday, My Love</p>
+      <div class="s5-heart-divider">❤</div>
+      <div class="s5-name-wrap" id="s5-name-wrap">
+        <span class="s5-letter">D</span><span class="s5-letter">E</span><span class="s5-letter">E</span><span class="s5-letter">B</span><span class="s5-letter">A</span><span class="s5-letter">N</span>
+      </div>
+      <div class="s5-ornament">── ✦ ✦ ✦ ──</div>
+      <p class="s5-sign">Forever Yours,<br/><span class="s5-sign-name">Brindha ❤</span></p>
+      <div class="heart-particles" id="heart-particles"></div>
+    </div>
+  </section>
+
+  <script src="script.js"></script>
+</body>
+</html>
